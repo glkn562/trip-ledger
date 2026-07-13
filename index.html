@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#163c3b" />
+    <meta name="description" content="Trip Ledger helps you plan flights, stays, food, activities, and the details around them." />
+    <title>Trip Ledger — plan the whole story</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Trip Ledger home">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span>trip ledger</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <button class="nav-link active" type="button" data-scroll="planner">Plan a trip</button>
+          <button class="nav-link" type="button" data-scroll="journey">Explore ideas</button>
+          <button class="nav-link" type="button" data-action="saved">Saved <span class="nav-count" id="savedCount">0</span></button>
+        </nav>
+        <div class="topbar-actions">
+          <button class="icon-button" type="button" data-action="help" aria-label="Open planning tips">?</button>
+          <button class="avatar" type="button" data-action="profile" aria-label="Open profile">LT</button>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <section class="hero" id="top" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> your travel command center</p>
+            <h1 id="hero-title">Leave room for the <em>unexpected.</em></h1>
+            <p class="hero-intro">Trip Ledger turns the messy middle of travel into one calm, flexible plan — from the first flight search to the last late-night snack.</p>
+            <div class="hero-actions">
+              <button class="button button-primary" type="button" data-scroll="planner">Start a trip <span aria-hidden="true">↗</span></button>
+              <button class="text-button" type="button" data-action="demo">See how it works <span aria-hidden="true">↓</span></button>
+            </div>
+            <div class="hero-proof">
+              <div class="avatar-stack" aria-hidden="true"><span>AM</span><span>NK</span><span>YR</span></div>
+              <span>made for the trips you’ll talk about for years</span>
+            </div>
+          </div>
+
+          <div class="hero-panel" aria-label="Live trip preview">
+            <div class="panel-topline"><span class="mono">LIVE PREVIEW / 01</span><span class="status-pill"><i></i> planning</span></div>
+            <div class="hero-route-art" aria-hidden="true">
+              <svg viewBox="0 0 560 330" role="presentation">
+                <defs>
+                  <filter id="softGlow"><feGaussianBlur stdDeviation="8" /></filter>
+                  <linearGradient id="routeLine" x1="0" x2="1">
+                    <stop offset="0" stop-color="#f4bb55" />
+                    <stop offset="1" stop-color="#f07b5f" />
+                  </linearGradient>
+                </defs>
+                <circle cx="422" cy="118" r="76" fill="#24615b" opacity=".55" filter="url(#softGlow)" />
+                <path d="M96 246 C156 205 176 224 220 176 S300 106 350 126 S402 188 466 124" fill="none" stroke="url(#routeLine)" stroke-width="3" stroke-dasharray="7 9" />
+                <path d="M12 56 C80 42 112 82 166 70 S252 35 307 58 S412 45 548 76" fill="none" stroke="#5d9991" stroke-width="1" opacity=".4" />
+                <path d="M35 288 C118 264 130 296 212 270 S330 238 385 266 S456 286 550 244" fill="none" stroke="#5d9991" stroke-width="1" opacity=".33" />
+                <g fill="#f8f4ea" stroke="#163c3b" stroke-width="4">
+                  <circle cx="96" cy="246" r="8" />
+                  <circle cx="220" cy="176" r="8" />
+                  <circle cx="350" cy="126" r="8" />
+                  <circle cx="466" cy="124" r="10" fill="#f07b5f" />
+                </g>
+                <g fill="#d6e3d9" opacity=".66">
+                  <circle cx="75" cy="130" r="2" /><circle cx="132" cy="102" r="2" /><circle cx="186" cy="118" r="2" />
+                  <circle cx="265" cy="230" r="2" /><circle cx="326" cy="204" r="2" /><circle cx="486" cy="202" r="2" />
+                </g>
+              </svg>
+              <span class="map-label label-origin">TLV · 08:10</span>
+              <span class="map-label label-stop">BRI · 12:20</span>
+              <span class="map-label label-destination">POLIGNANO · 16:00</span>
+            </div>
+            <div class="preview-card">
+              <div>
+                <span class="mono">YOUR NEXT CHAPTER</span>
+                <h2 id="previewDestination">Puglia, Italy</h2>
+                <p id="previewDates">12 — 19 Sep 2026 · 2 travelers</p>
+              </div>
+              <span class="preview-arrow" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section planner-section" id="planner" aria-labelledby="planner-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">01 / start with the shape of it</p>
+              <h2 id="planner-title">Build a trip that feels like <em>yours.</em></h2>
+            </div>
+            <p class="section-aside">A good plan has anchors, not handcuffs. Start with the basics and we’ll help you fill the gaps.</p>
+          </div>
+
+          <div class="planner-layout">
+            <aside class="planning-rail" aria-label="Trip planning steps">
+              <div class="rail-caption"><span class="mono">PLAN / 04 STEPS</span><span class="progress-text" id="progressText">01 / 04</span></div>
+              <button class="rail-step active" type="button" data-step="1"><span>01</span><strong>Set the scene</strong><small>Where are you going?</small></button>
+              <button class="rail-step" type="button" data-step="2"><span>02</span><strong>Pick your pace</strong><small>Dates + travel style</small></button>
+              <button class="rail-step" type="button" data-step="3"><span>03</span><strong>Shape the stay</strong><small>What matters most?</small></button>
+              <button class="rail-step" type="button" data-step="4"><span>04</span><strong>Make it real</strong><small>Save your first finds</small></button>
+              <div class="rail-note"><span class="note-pin">✦</span><p>Tip: leave one afternoon open. That’s where the best stories tend to happen.</p></div>
+            </aside>
+
+            <div class="planner-card">
+              <div class="planner-card-head"><div><span class="mono">A NEW LEDGER</span><h3>What are we working with?</h3></div><span class="save-indicator"><span id="formStatusDot"></span><span id="formStatus">draft</span></span></div>
+              <form id="tripForm">
+                <div class="field field-wide"><label for="destination">I’m going to</label><div class="input-shell"><span class="field-icon" aria-hidden="true">⌁</span><input id="destination" name="destination" list="destinationOptions" value="Puglia, Italy" autocomplete="off" required /><span class="input-suffix">⌄</span></div><datalist id="destinationOptions"><option value="Puglia, Italy"></option><option value="Lisbon, Portugal"></option><option value="Kyoto, Japan"></option><option value="Marrakech, Morocco"></option><option value="Reykjavik, Iceland"></option></datalist></div>
+                <div class="field-row"><div class="field"><label for="origin">Flying from</label><div class="input-shell"><span class="field-icon" aria-hidden="true">✈</span><input id="origin" name="origin" value="Tel Aviv" autocomplete="address-level2" /><span class="input-suffix">⌄</span></div></div><div class="field"><label for="travellers">Travelers</label><div class="input-shell"><span class="field-icon" aria-hidden="true">♧</span><input id="travellers" name="travellers" type="number" min="1" max="12" value="2" /><span class="input-suffix">people</span></div></div></div>
+                <div class="field-row"><div class="field"><label for="startDate">From</label><div class="input-shell"><span class="field-icon" aria-hidden="true">▣</span><input id="startDate" name="startDate" type="date" value="2026-09-12" required /></div></div><div class="field"><label for="endDate">Until</label><div class="input-shell"><span class="field-icon" aria-hidden="true">▣</span><input id="endDate" name="endDate" type="date" value="2026-09-19" required /></div></div></div>
+                <fieldset class="style-field"><legend>My ideal pace is</legend><div class="style-options"><label class="style-option selected"><input type="radio" name="style" value="slow" checked /><span class="style-emoji">◒</span><span><strong>Slow + sunny</strong><small>space to wander</small></span></label><label class="style-option"><input type="radio" name="style" value="curious" /><span class="style-emoji">✣</span><span><strong>Curious + full</strong><small>a little of everything</small></span></label><label class="style-option"><input type="radio" name="style" value="local" /><span class="style-emoji">⌂</span><span><strong>Local + low-key</strong><small>live like you’re there</small></span></label></div></fieldset>
+                <div class="form-footer"><p><span class="mini-check">✓</span> You can change any of this later.</p><button class="button button-dark" type="submit">Create my trip <span aria-hidden="true">↗</span></button></div>
+              </form>
+            </div>
+
+            <aside class="trip-snapshot" aria-label="Trip snapshot">
+              <div class="snapshot-top"><span class="mono">SNAPSHOT</span><button class="plain-icon" type="button" data-action="refresh" aria-label="Refresh snapshot">↻</button></div>
+              <div class="snapshot-destination"><span class="sun-disc">☼</span><div><span class="mono">LOOKING GOOD</span><h3 id="snapshotDestination">Puglia</h3><p id="snapshotStyle">slow + sunny · 7 nights</p></div></div>
+              <div class="snapshot-line"><span>Trip budget</span><strong id="snapshotBudget">$2,400</strong></div><div class="budget-bar"><span id="budgetBar"></span></div>
+              <div class="snapshot-grid"><div><span class="mono">FLIGHTS</span><strong id="snapshotFlights">0</strong></div><div><span class="mono">STAYS</span><strong id="snapshotStays">0</strong></div><div><span class="mono">IDEAS</span><strong id="snapshotIdeas">0</strong></div></div>
+              <div class="snapshot-foot"><span class="status-dot"></span><span id="snapshotMessage">Your first finds are waiting.</span></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section journey-section" id="journey" aria-labelledby="journey-title">
+          <div class="section-heading compact"><div><p class="eyebrow">02 / fill the ledger</p><h2 id="journey-title">The good stuff, <em>sorted.</em></h2></div><button class="text-button" type="button" data-action="saved">Open saved <span aria-hidden="true">↗</span></button></div>
+          <div class="filter-row" role="toolbar" aria-label="Filter trip ideas"><span class="filter-label">Show me</span><div id="filterButtons"><button class="filter-button active" type="button" data-filter="All">Everything</button><button class="filter-button" type="button" data-filter="Flights">Flights</button><button class="filter-button" type="button" data-filter="Hotels">Stays</button><button class="filter-button" type="button" data-filter="Activities">Things to do</button><button class="filter-button" type="button" data-filter="Food">Food</button><button class="filter-button" type="button" data-filter="Essentials">The rest</button></div></div>
+          <div class="result-grid" id="resultGrid"></div>
+        </section>
+
+        <section class="section itinerary-section" aria-labelledby="itinerary-title">
+          <div class="section-heading compact"><div><p class="eyebrow">03 / give the days a pulse</p><h2 id="itinerary-title">A loose plan beats a <em>perfect one.</em></h2></div><div class="itinerary-key"><span><i class="key-dot coral"></i> locked in</span><span><i class="key-dot sun"></i> room to roam</span></div></div>
+          <div class="itinerary-layout"><div class="day-tabs" id="dayTabs" role="tablist" aria-label="Itinerary days"></div><div class="itinerary-content"><div class="itinerary-head"><div><span class="mono" id="itineraryKicker">DAY 01 / SATURDAY</span><h3 id="itineraryHeading">Arrive gently</h3></div><span class="weather-chip">☼ 26° · sea breeze</span></div><div class="itinerary-list" id="itineraryList"></div><button class="add-slot" type="button" data-action="add-slot"><span>+</span> leave space for a maybe</button></div></div>
+        </section>
+
+        <section class="section final-section" aria-labelledby="final-title"><div class="final-card"><div class="final-copy"><p class="eyebrow">04 / the little things</p><h2 id="final-title">Future you will <em>thank you.</em></h2><p>Keep the details together so the trip can stay delightfully unplanned.</p><button class="button button-primary" type="button" data-action="saved">Review my trip <span aria-hidden="true">↗</span></button></div><div class="checklist" id="checklist"><div class="checklist-head"><span class="mono">BEFORE YOU GO</span><span id="checklistProgress">0 / 5 done</span></div><label class="check-item"><input type="checkbox" /><span class="check-box">✓</span><span><strong>Passport + entry rules</strong><small>check once, stop thinking about it</small></span><span class="check-arrow">↗</span></label><label class="check-item"><input type="checkbox" /><span class="check-box">✓</span><span><strong>Travel insurance</strong><small>tiny task, huge peace of mind</small></span><span class="check-arrow">↗</span></label><label class="check-item"><input type="checkbox" /><span class="check-box">✓</span><span><strong>Airport transfer</strong><small>land soft, skip the scramble</small></span><span class="check-arrow">↗</span></label><label class="check-item"><input type="checkbox" /><span class="check-box">✓</span><span><strong>eSIM + offline maps</strong><small>for the beautiful wrong turns</small></span><span class="check-arrow">↗</span></label><label class="check-item"><input type="checkbox" /><span class="check-box">✓</span><span><strong>One restaurant to dream about</strong><small>the rest can happen on foot</small></span><span class="check-arrow">↗</span></label></div></div></section>
+      </main>
+
+      <footer class="footer"><div class="brand"><span class="brand-mark" aria-hidden="true">+</span><span>trip ledger</span></div><span class="footer-note">plan less. feel more.</span><span class="mono">BUILT FOR THE LONG WAY HOME · 2026</span></footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon">✦</span><span id="toastMessage">Saved to your ledger.</span></div>
+    <div class="modal-backdrop" id="modalBackdrop" hidden><section class="help-modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><button class="modal-close" type="button" data-action="close-modal" aria-label="Close">×</button><p class="eyebrow">a softer way to plan</p><h2 id="helpTitle">Think in anchors, not a checklist.</h2><p>Choose the flight, stay, and one thing you would regret missing. Everything else can stay flexible until the trip starts talking back.</p><button class="button button-dark" type="button" data-action="close-modal">Got it</button></section></div>
+    <aside class="saved-drawer" id="savedDrawer" aria-labelledby="savedTitle" aria-hidden="true"><div class="drawer-head"><div><span class="mono">YOUR SHORTLIST</span><h2 id="savedTitle">Saved for later</h2></div><button class="modal-close" type="button" data-action="close-saved" aria-label="Close saved trips">×</button></div><div class="drawer-body" id="savedList"></div><div class="drawer-footer"><div><span class="mono">EST. SAVED VALUE</span><strong id="savedTotal">$0</strong></div><button class="button button-dark" type="button" data-action="toast">Share this plan ↗</button></div></aside><div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  </body>
+</html>
